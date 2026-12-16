@@ -134,6 +134,49 @@ footer.site h4{color:#fff;margin-bottom:14px}footer.site li{list-style:none;marg
 .swatch.active{box-shadow:0 0 0 3px var(--red)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--dark);color:#fff;padding:14px 24px;border-radius:999px;z-index:120;transition:.3s;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.3)}
 .toast.show{transform:translate(-50%,0)}
+.stock{font-size:12px;color:#178a4c;font-weight:800}.stock.low{color:#e67e00}.stock.out{color:var(--red)}
+.add:disabled{background:#c9ced8;cursor:not-allowed}
+.steps{display:flex;gap:8px;margin:18px 0 24px}
+.step{flex:1;text-align:center;padding:10px 4px;border-radius:12px;background:var(--bg);color:var(--muted);font-weight:800;font-size:14px}
+.step.on{background:var(--dark);color:#fff}.step.done{background:#ffe9eb;color:var(--red)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px}
+.field.full{grid-column:1/-1}
+.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:500;background:#fff;width:100%}
+.field input:focus,.field select:focus{outline:2px solid #ffb3ba;border-color:var(--red)}
+.pay-methods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.pay-method{border:2px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;font-weight:900;background:#fff}
+.pay-method.on{border-color:var(--red);background:#fff5f6;color:var(--red)}
+.summary{background:var(--bg);border-radius:16px;padding:18px;margin:18px 0}
+.summary .row{display:flex;justify-content:space-between;margin:6px 0}
+.coupon-row{display:flex;gap:10px}.coupon-row input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-transform:uppercase}
+.admin{position:fixed;inset:0;z-index:110;background:#eef0f4;display:none}
+.admin.open{display:flex}
+.admin-side{width:230px;background:#14171f;color:#c8cedb;padding:26px 18px;display:flex;flex-direction:column;gap:8px}
+.admin-side h3{color:#fff;margin-bottom:4px}.admin-side small{color:#8b93a5;display:block;margin-bottom:20px}
+.admin-side button{text-align:left;border:0;background:transparent;color:#c8cedb;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:800}
+.admin-side button.on,.admin-side button:hover{background:#232936;color:#fff}
+.admin-main{flex:1;overflow:auto;padding:30px}
+.admin-main h2{margin-bottom:6px}.admin-sub{color:var(--muted);margin-bottom:24px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat{background:#fff;border-radius:18px;padding:22px}
+.stat span{color:var(--muted);font-size:13px;font-weight:800}.stat b{display:block;font-size:28px;margin-top:6px}
+.stat em{font-style:normal;color:#178a4c;font-size:13px;font-weight:800}
+.panel{background:#fff;border-radius:18px;padding:24px;margin-bottom:22px;overflow-x:auto}
+.panel h3{margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:12px;letter-spacing:.06em}
+td img{width:52px;height:52px;object-fit:cover;border-radius:10px}
+td input,td select{border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:96px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900;background:#e7f6ec;color:#178a4c}
+.pill.warn{background:#fff2df;color:#b96a00}.pill.red{background:#ffe9eb;color:var(--red)}.pill.gray{background:#eceef2;color:#5b6472}
+.mini-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:800}
+.mini-btn:hover{border-color:var(--red);color:var(--red)}
+.bars{display:flex;align-items:end;gap:14px;height:170px;padding-top:10px}
+.bar{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.bar i{display:block;background:linear-gradient(#ff5964,var(--red));border-radius:10px 10px 0 0;margin-bottom:8px}
+@media(max-width:980px){.stat-grid{grid-template-columns:repeat(2,1fr)}.admin-side{width:170px}.pay-methods{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:980px){.menu{display:none}.hero-inner,.detail,.banner{grid-template-columns:1fr}.grid,.cats{grid-template-columns:repeat(2,1fr)}.services,.reviews,.trust-inner{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}.search{display:none}}
 @media(max-width:560px){.grid,.cats,.services,.reviews,.trust-inner{grid-template-columns:1fr}.hero-img img{height:320px}.banner{padding:32px 24px}.hero-stats{gap:22px}.nav{gap:14px;padding:14px 16px}}
 </style>
@@ -145,7 +188,7 @@ footer.site h4{color:#fff;margin-bottom:14px}footer.site li{list-style:none;marg
   <nav class="nav">
     <a class="logo" href="#"><span class="logo-mark">T</span><span>TOYOTA FABRIC LAB<small>改裝布品專門店</small></span></a>
     <div class="menu">
-      <a href="#products">熱銷商品</a><a href="#categories">依部位選購</a><a href="#service">安裝服務</a><a href="#reviews">車主評價</a><a href="#faq">常見問題</a>
+      <a href="#products">熱銷商品</a><a href="#categories">依部位選購</a><a href="#service">安裝服務</a><a href="#reviews">車主評價</a><a href="#faq">常見問題</a><a href="#" onclick="openAdmin(event)">後台管理</a>
     </div>
     <div class="nav-actions">
       <input class="search" id="search" type="search" placeholder="搜尋：座椅套、RAV4…">
@@ -269,7 +312,7 @@ footer.site h4{color:#fff;margin-bottom:14px}footer.site li{list-style:none;marg
       <div class="row"><span>商品小計</span><span id="subtotal">NT$0</span></div>
       <div class="row"><span>運費</span><span id="shipping">NT$0</span></div>
       <div class="row total"><span>總計</span><b id="total">NT$0</b></div>
-      <button class="btn btn-red checkout" onclick="checkout()">前往結帳（示範）</button>
+      <button class="btn btn-red checkout" onclick="checkout()">前往結帳 →</button>
     </div>
   </aside>
 </div>
@@ -279,10 +322,43 @@ footer.site h4{color:#fff;margin-bottom:14px}footer.site li{list-style:none;marg
   <div id="modalBody"></div>
 </div></div>
 
+<div class="modal" id="checkoutModal"><div class="modal-box" style="max-width:760px">
+  <button class="modal-close" onclick="closeCheckout()">✕</button>
+  <div id="checkoutBody" style="padding:38px"></div>
+</div></div>
+
+<div class="modal" id="loginModal"><div class="modal-box" style="max-width:420px">
+  <button class="modal-close" onclick="document.getElementById('loginModal').classList.remove('open')">✕</button>
+  <form id="loginForm" style="padding:42px 38px">
+    <div class="kicker">ADMIN CONSOLE</div>
+    <h2 style="margin:8px 0 6px">後台管理登入</h2>
+    <p style="color:#6b7280;margin-bottom:22px">示範帳號 <b>admin</b>／密碼 <b>1234</b></p>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <label class="field">管理員帳號<input id="loginUser" value="admin" required></label>
+      <label class="field">密碼<input id="loginPass" type="password" placeholder="請輸入密碼" required></label>
+    </div>
+    <button class="btn btn-red" style="width:100%;margin-top:22px" type="submit">登入後台</button>
+  </form>
+</div></div>
+
+<div class="admin" id="adminPanel">
+  <aside class="admin-side">
+    <h3>TOYOTA FABRIC LAB</h3><small>商家後台管理系統</small>
+    <button data-tab="dashboard" class="on" onclick="adminTab('dashboard')">📊 營運總覽</button>
+    <button data-tab="products" onclick="adminTab('products')">🧵 商品管理</button>
+    <button data-tab="orders" onclick="adminTab('orders')">🧾 訂單管理</button>
+    <button data-tab="settings" onclick="adminTab('settings')">⚙️ 商店設定</button>
+    <div style="flex:1"></div>
+    <button onclick="closeAdmin()">← 回到商店前台</button>
+    <button onclick="adminLogout()">登出後台</button>
+  </aside>
+  <main class="admin-main" id="adminMain"></main>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const PRODUCTS=[
+const DEFAULT_PRODUCTS=[
 {id:1,name:"菱格紋全車座椅套組",cat:"座椅套",fit:"Corolla Altis 2019–2026",price:6880,old:8980,rate:4.9,reviews:2314,sold:5200,badge:"熱銷 No.1",img:"https://i.pinimg.com/originals/02/3c/12/023c12a10d1921867028cd9bb03f7691.jpg",desc:"防潑水耐磨布＋高回彈泡棉，專車版型貼合不滑動，含前後座與頭枕套。"},
 {id:2,name:"RAV4 戶外耐磨座椅套組",cat:"座椅套",fit:"RAV4 2019–2026 / Hybrid",price:7480,old:9680,rate:4.9,reviews:1876,sold:4100,badge:"毛孩友善",img:"https://content.rydeshopper.com/evox/54048/54048_st1280_163.png?format=jpg",desc:"防抓防毛材質，後座 6/4 分離專用開孔，露營載物也不怕刮傷原廠座椅。"},
 {id:3,name:"麂皮絨手縫方向盤套",cat:"方向盤套",fit:"全車系通用 37–38cm",price:1280,old:1680,rate:4.8,reviews:3421,sold:9800,badge:"GR 紅縫線",img:"https://www.carcility.com/blog/wp-content/uploads/2021/08/steering-wheel-locks-up-while-driving.jpg",desc:"進口麂皮絨不打滑，附針線與教學影片，紅／黑／灰三色縫線可選。"},
@@ -296,6 +372,20 @@ const PRODUCTS=[
 {id:11,name:"Corolla Cross 全車座椅套組",cat:"座椅套",fit:"Corolla Cross 2020–2026",price:7180,old:9280,rate:4.9,reviews:1543,sold:3800,badge:"熱銷",img:"https://i.pinimg.com/originals/4b/ab/aa/4babaae4e71fdb1b1783e44366a97eea.jpg",desc:"熱銷休旅專用版型，椅背置物袋加大設計，家庭用車收納更方便。"},
 {id:12,name:"遮陽簾布組（前擋＋側窗）",cat:"配件布品",fit:"Altis / RAV4 / Yaris Cross",price:1180,old:1580,rate:4.7,reviews:886,sold:2900,badge:"夏日必備",img:"https://hypmobility.b-cdn.net/images/product/Corolla/JQZQ329e.jpg",desc:"鋁箔隔熱布＋磁吸固定，車內降溫最高 12°C，收納體積小不佔空間。"}
 ];
+DEFAULT_PRODUCTS.forEach((p,i)=>{p.stock=[46,32,120,18,200,27,86,14,39,64,41,58][i]||30;p.status="上架"});
+let PRODUCTS;
+try{PRODUCTS=JSON.parse(localStorage.getItem("tfl_products_v2"))||structuredClone(DEFAULT_PRODUCTS)}catch(e){PRODUCTS=structuredClone(DEFAULT_PRODUCTS)}
+function saveProducts(){localStorage.setItem("tfl_products_v2",JSON.stringify(PRODUCTS))}
+const DEFAULT_ORDERS=[
+{id:"TFL20261216001",date:"2026-12-16 09:24",customer:"陳小明",items:"菱格紋全車座椅套組 ×1",total:6880,pay:"信用卡",status:"已出貨"},
+{id:"TFL20261215007",date:"2026-12-15 21:03",customer:"林小華",items:"RAV4 戶外耐磨座椅套組 ×1、後車廂防污布墊 ×1",total:9160,pay:"LINE Pay",status:"已完成"},
+{id:"TFL20261215003",date:"2026-12-15 14:47",customer:"王大同",items:"麂皮絨手縫方向盤套 ×2",total:2560,pay:"信用卡",status:"處理中"},
+{id:"TFL20261214009",date:"2026-12-14 19:18",customer:"張美玲",items:"Yaris Cross 菱格紋座椅套 ×1",total:5980,pay:"ATM 轉帳",status:"已完成"},
+{id:"TFL20261213002",date:"2026-12-13 11:32",customer:"劉志強",items:"門板包覆專用麂皮布 ×4",total:2840,pay:"貨到付款",status:"已完成"}
+];
+let ORDERS;
+try{ORDERS=JSON.parse(localStorage.getItem("tfl_orders_v2"))||structuredClone(DEFAULT_ORDERS)}catch(e){ORDERS=structuredClone(DEFAULT_ORDERS)}
+function saveOrders(){localStorage.setItem("tfl_orders_v2",JSON.stringify(ORDERS))}
 let cart=[],favs=new Set(),activeCat="全部";
 const fmt=n=>"NT$"+n.toLocaleString("zh-TW");
 const grid=document.getElementById("grid");
@@ -303,7 +393,7 @@ const grid=document.getElementById("grid");
 function render(){
   const q=document.getElementById("search").value.trim().toLowerCase();
   const sort=document.getElementById("sort").value;
-  let list=PRODUCTS.filter(p=>(activeCat==="全部"||p.cat===activeCat)&&(!q||(p.name+p.fit+p.cat).toLowerCase().includes(q)));
+  let list=PRODUCTS.filter(p=>p.status!=="下架"&&(activeCat==="全部"||p.cat===activeCat)&&(!q||(p.name+p.fit+p.cat).toLowerCase().includes(q)));
   if(sort==="low")list.sort((a,b)=>a.price-b.price);
   if(sort==="high")list.sort((a,b)=>b.price-a.price);
   if(sort==="rate")list.sort((a,b)=>b.rate-a.rate);
@@ -316,9 +406,10 @@ function render(){
       <h3 onclick="openDetail(${p.id})">${p.name}</h3>
       <div class="stars">★★★★★ <span>${p.rate}（${p.reviews.toLocaleString()} 則評價）・已售 ${p.sold.toLocaleString()}</span></div>
       <p class="desc">${p.desc}</p>
+      <div class="stock ${p.stock<=0?"out":p.stock<=15?"low":""}">${p.stock<=0?"已售完，補貨中":p.stock<=15?`庫存僅剩 ${p.stock} 件`:"現貨供應・24 小時出貨"}</div>
       <div class="price-row"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span><span class="off">${Math.round(p.price/p.old*100)}折</span></div>
       <div class="card-actions">
-        <button class="add" onclick="addToCart(${p.id})">加入購物車</button>
+        <button class="add" ${p.stock<=0?"disabled":""} onclick="addToCart(${p.id})">${p.stock<=0?"已售完":"加入購物車"}</button>
         <button class="fav ${favs.has(p.id)?"on":""}" onclick="toggleFav(${p.id},this)" title="收藏">${favs.has(p.id)?"♥":"♡"}</button>
       </div>
     </div>
@@ -415,6 +506,222 @@ function checkout(){
 document.getElementById("newsForm").addEventListener("submit",e=>{e.preventDefault();toast("訂閱成功！（示範，不會真的寄信）");e.target.reset()});
 let toastTimer;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+/* ===== 結帳流程：購物車 → 配送資料 → 付款（在此停止，不實際扣款） ===== */
+let checkoutState={step:1,pay:"信用卡",coupon:false,shipMethod:"宅配到府"};
+function cartSubtotal(){return cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0)}
+function checkoutTotals(){
+  const sub=cartSubtotal();
+  const discount=checkoutState.coupon?Math.round(sub*0.12):0;
+  const ship=sub-discount>=3000||sub===0?0:120;
+  return{sub,discount,ship,total:sub-discount+ship};
+}
+function stepsHtml(step){
+  const names=["1 購物車","2 配送資料","3 付款"];
+  return `<div class="steps">${names.map((n,i)=>`<div class="step ${i+1===step?"on":i+1<step?"done":""}">${n}</div>`).join("")}</div>`;
+}
+function summaryHtml(){
+  const t=checkoutTotals();
+  const items=cart.map(x=>{const p=PRODUCTS.find(y=>y.id===x.id);return `<div class="row"><span>${p.name}（${x.color}）× ${x.qty}</span><span>${fmt(p.price*x.qty)}</span></div>`}).join("");
+  return `<div class="summary"><h4 style="margin-bottom:10px">訂單明細</h4>${items}
+  <div class="row" style="border-top:1px solid #e7e9ee;padding-top:10px;margin-top:10px"><span>商品小計</span><span>${fmt(t.sub)}</span></div>
+  ${t.discount?`<div class="row" style="color:#e60012"><span>折扣碼 TOYOTA88（88折）</span><span>−${fmt(t.discount)}</span></div>`:""}
+  <div class="row"><span>運費</span><span>${t.ship?fmt(t.ship):"免運"}</span></div>
+  <div class="row" style="font-size:19px;font-weight:900"><span>應付總額</span><b style="color:#e60012">${fmt(t.total)}</b></div></div>`;
+}
+function checkout(){
+  if(!cart.length){toast("購物車是空的，先挑商品吧");return}
+  toggleCart(false);checkoutState.step=1;renderCheckoutStep();
+  document.getElementById("checkoutModal").classList.add("open");
+}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
+function renderCheckoutStep(){
+  const body=document.getElementById("checkoutBody");
+  if(checkoutState.step===1){
+    body.innerHTML=`<div class="kicker">CHECKOUT</div><h2>確認訂單與配送資料</h2>${stepsHtml(2)}
+    ${summaryHtml()}
+    <div class="coupon-row"><input id="couponInput" placeholder="輸入折扣碼（試試 TOYOTA88）" value="${checkoutState.coupon?"TOYOTA88":""}"><button class="mini-btn" style="padding:12px 20px" onclick="applyCoupon()">套用</button></div>
+    <form id="shipForm" style="margin-top:24px"><div class="form-grid">
+      <label class="field">收件人姓名<input required value="黎黎冠宏"></label>
+      <label class="field">手機號碼<input required pattern="09[0-9]{8}" value="0912345678" title="請輸入 09 開頭的 10 碼手機"></label>
+      <label class="field full">Email<input type="email" required value="demo@example.com"></label>
+      <label class="field">配送方式<select id="shipMethod"><option>宅配到府</option><option>超商取貨</option><option>門市自取（免費安裝）</option></select></label>
+      <label class="field">縣市<select><option>台北市</option><option>新北市</option><option>桃園市</option><option>台中市</option><option>台南市</option><option>高雄市</option><option>其他縣市</option></select></label>
+      <label class="field full">收件地址<input required value="信義區松仁路 100 號"></label>
+      <label class="field full">訂單備註（選填）<textarea rows="2" placeholder="例如：請先電話聯絡、需要安裝預約…"></textarea></label>
+    </div>
+    <button class="btn btn-red" style="width:100%;margin-top:24px" type="submit">下一步：選擇付款方式 →</button></form>`;
+    document.getElementById("shipForm").onsubmit=e=>{e.preventDefault();checkoutState.shipMethod=document.getElementById("shipMethod").value;checkoutState.step=2;renderCheckoutStep()};
+  }else if(checkoutState.step===2){
+    const t=checkoutTotals();
+    body.innerHTML=`<div class="kicker">PAYMENT</div><h2>付款</h2>${stepsHtml(3)}
+    <p style="color:#6b7280">配送方式：${checkoutState.shipMethod}・應付總額 <b style="color:#e60012">${fmt(t.total)}</b></p>
+    <div class="pay-methods">${["信用卡","LINE Pay","ATM 轉帳","貨到付款"].map(m=>`<button type="button" class="pay-method ${checkoutState.pay===m?"on":""}" onclick="pickPay('${m}')">${m}</button>`).join("")}</div>
+    <form id="payForm"><div id="payFields">${payFieldsHtml()}</div>
+    <label style="display:flex;gap:8px;align-items:start;margin:18px 0;font-size:14px;color:#3c4352"><input type="checkbox" required style="margin-top:4px">我已閱讀並同意服務條款與退換貨政策（示範）</label>
+    <button class="btn btn-red" style="width:100%" type="submit">確認付款 ${fmt(t.total)}</button>
+    <button type="button" class="mini-btn" style="width:100%;margin-top:10px;padding:12px" onclick="checkoutState.step=1;renderCheckoutStep()">← 回上一步修改配送資料</button></form>
+    <p style="text-align:center;color:#9aa3b5;font-size:13px;margin-top:14px">🔒 SSL 加密傳輸（示範畫面）</p>`;
+    document.getElementById("payForm").onsubmit=e=>{e.preventDefault();stopAtPayment()};
+    const card=document.getElementById("cardNum");
+    if(card)card.addEventListener("input",()=>{card.value=card.value.replace(/\D/g,"").slice(0,16).replace(/(.{4})/g,"$1 ").trim()});
+    const exp=document.getElementById("cardExp");
+    if(exp)exp.addEventListener("input",()=>{let v=exp.value.replace(/\D/g,"").slice(0,4);exp.value=v.length>2?v.slice(0,2)+"/"+v.slice(2):v});
+  }
+}
+function payFieldsHtml(){
+  if(checkoutState.pay==="信用卡")return `<div class="form-grid">
+    <label class="field full">信用卡卡號<input id="cardNum" required inputmode="numeric" placeholder="4242 4242 4242 4242" pattern="[0-9 ]{19}" title="請輸入 16 碼卡號"></label>
+    <label class="field">有效期限<input id="cardExp" required placeholder="MM/YY" pattern="[0-9]{2}/[0-9]{2}"></label>
+    <label class="field">安全碼 CVC<input required inputmode="numeric" placeholder="123" pattern="[0-9]{3}" maxlength="3"></label>
+    <label class="field full">持卡人姓名<input required value="LI LI GUAN HONG"></label>
+    <label class="field full">分期期數<select><option>一次付清</option><option>3 期 0 利率</option><option>6 期 0 利率</option><option>12 期</option></select></label></div>`;
+  if(checkoutState.pay==="LINE Pay")return `<div class="summary" style="text-align:center"><b>按下確認付款後，將跳轉至 LINE Pay 完成授權</b><br><span style="color:#6b7280">支援 LINE Points 折抵</span></div>`;
+  if(checkoutState.pay==="ATM 轉帳")return `<div class="summary"><b>訂單成立後將提供虛擬帳號</b><br><span style="color:#6b7280">請於 3 天內完成轉帳，逾期訂單自動取消</span></div>`;
+  return `<div class="summary"><b>貨到付款</b><br><span style="color:#6b7280">商品送達時以現金或刷卡支付</span></div>`;
+}
+function pickPay(m){checkoutState.pay=m;renderCheckoutStep()}
+function applyCoupon(){
+  const v=document.getElementById("couponInput").value.trim().toUpperCase();
+  checkoutState.coupon=v==="TOYOTA88";
+  toast(checkoutState.coupon?"折扣碼套用成功：88 折":"折扣碼無效");
+  renderCheckoutStep();
+}
+function stopAtPayment(){
+  const t=checkoutTotals();
+  const orderId="TFL"+new Date().toISOString().slice(0,10).replace(/-/g,"")+String(Math.floor(100+Math.random()*900));
+  ORDERS.unshift({id:orderId,date:new Date().toLocaleString("zh-TW",{hour12:false}),customer:"黎黎冠宏",
+    items:cart.map(x=>PRODUCTS.find(p=>p.id===x.id).name+" ×"+x.qty).join("、"),
+    total:t.total,pay:checkoutState.pay,status:"待付款"});
+  saveOrders();
+  document.getElementById("checkoutBody").innerHTML=`
+  <div style="text-align:center;padding:20px 0">
+    <div style="font-size:56px">🛑</div>
+    <h2 style="margin:14px 0">已到付款步驟，示範到此停止</h2>
+    <p style="color:#6b7280">訂單編號 <b>${orderId}</b>・應付總額 <b style="color:#e60012">${fmt(t.total)}</b>・付款方式 ${checkoutState.pay}<br>
+    這是學校作業示範網站，<b>不會真的扣款、不會真的出貨</b>。<br>
+    這筆模擬訂單已以「待付款」狀態寫入後台，你可以到後台管理查看。</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+      <button class="btn btn-red" onclick="closeCheckout();openAdmin()">到後台看這筆訂單</button>
+      <button class="btn" style="border:1px solid #e7e9ee" onclick="closeCheckout()">回到商店</button>
+    </div>
+  </div>`;
+  cart=[];checkoutState.coupon=false;updateCart();
+}
+
+/* ===== 後台管理（示範：資料存在瀏覽器 localStorage） ===== */
+let adminCurrentTab="dashboard";
+function openAdmin(e){
+  if(e)e.preventDefault();
+  if(sessionStorage.getItem("tfl_admin")==="1"){showAdmin()}
+  else{document.getElementById("loginModal").classList.add("open")}
+}
+document.getElementById("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(document.getElementById("loginUser").value==="admin"&&document.getElementById("loginPass").value==="1234"){
+    sessionStorage.setItem("tfl_admin","1");
+    document.getElementById("loginModal").classList.remove("open");showAdmin();toast("歡迎回來，管理員");
+  }else toast("帳號或密碼錯誤（示範：admin / 1234）");
+});
+function showAdmin(){document.getElementById("adminPanel").classList.add("open");adminTab(adminCurrentTab)}
+function closeAdmin(){document.getElementById("adminPanel").classList.remove("open");render()}
+function adminLogout(){sessionStorage.removeItem("tfl_admin");closeAdmin();toast("已登出後台")}
+function adminTab(tab){
+  adminCurrentTab=tab;
+  document.querySelectorAll(".admin-side button[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  const main=document.getElementById("adminMain");
+  if(tab==="dashboard"){
+    const revenue=ORDERS.filter(o=>["已完成","已出貨"].includes(o.status)).reduce((s,o)=>s+o.total,0);
+    const low=PRODUCTS.filter(p=>p.stock<=15&&p.status==="上架").length;
+    const bars=[42,58,47,71,64,88,79];
+    main.innerHTML=`<h2>營運總覽</h2><p class="admin-sub">TOYOTA FABRIC LAB 商家後台・資料為示範內容，存在你的瀏覽器中</p>
+    <div class="stat-grid">
+      <div class="stat"><span>累計營收（已完成/已出貨）</span><b>${fmt(revenue)}</b><em>▲ 12.4% 本月</em></div>
+      <div class="stat"><span>訂單總數</span><b>${ORDERS.length}</b><em>待付款 ${ORDERS.filter(o=>o.status==="待付款").length} 筆</em></div>
+      <div class="stat"><span>上架商品</span><b>${PRODUCTS.filter(p=>p.status==="上架").length} / ${PRODUCTS.length}</b><em>全車系布品</em></div>
+      <div class="stat"><span>低庫存提醒</span><b>${low} 件</b><em style="color:#b96a00">庫存 ≤ 15 需補貨</em></div>
+    </div>
+    <div class="panel"><h3>近 7 日營收趨勢（示範）</h3><div class="bars">${bars.map((v,i)=>`<div class="bar"><i style="height:${v*1.6}px"></i>${["一","二","三","四","五","六","日"][i]}</div>`).join("")}</div></div>
+    <div class="panel"><h3>最新訂單</h3>${ordersTable(ORDERS.slice(0,5))}</div>`;
+  }
+  if(tab==="products"){
+    main.innerHTML=`<h2>商品管理</h2><p class="admin-sub">修改價格、庫存或上下架後按「儲存」，前台商店會立即同步（存在瀏覽器 localStorage）</p>
+    <div class="panel"><h3>新增商品</h3><form id="addProductForm"><div class="form-grid">
+      <label class="field">商品名稱<input id="npName" required placeholder="例如：GR 麂皮座椅套"></label>
+      <label class="field">分類<select id="npCat"><option>座椅套</option><option>方向盤套</option><option>內裝布料</option><option>配件布品</option></select></label>
+      <label class="field">適用車型<input id="npFit" required placeholder="例如：Corolla Altis 2019–2026"></label>
+      <label class="field">圖片網址<input id="npImg" placeholder="留空使用預設圖"></label>
+      <label class="field">售價 NT$<input id="npPrice" type="number" min="1" required value="2980"></label>
+      <label class="field">原價 NT$<input id="npOld" type="number" min="1" required value="3980"></label>
+      <label class="field">庫存<input id="npStock" type="number" min="0" required value="30"></label>
+      <label class="field">商品說明<input id="npDesc" placeholder="一句話介紹這個商品"></label>
+    </div><button class="btn btn-red" style="margin-top:18px" type="submit">＋ 新增並上架</button></form></div>
+    <div class="panel"><h3>全部商品（${PRODUCTS.length}）</h3><table><thead><tr><th>圖片</th><th>商品</th><th>分類</th><th>售價</th><th>庫存</th><th>狀態</th><th>操作</th></tr></thead><tbody>
+    ${PRODUCTS.map(p=>`<tr>
+      <td><img src="${p.img}" alt=""></td>
+      <td><b>${p.name}</b><br><small style="color:#6b7280">${p.fit}</small></td>
+      <td>${p.cat}</td>
+      <td><input type="number" min="1" value="${p.price}" id="price-${p.id}"></td>
+      <td><input type="number" min="0" value="${p.stock}" id="stock-${p.id}" style="width:72px"> ${p.stock<=15?'<span class="pill warn">低庫存</span>':""}</td>
+      <td><select id="status-${p.id}" style="width:84px"><option ${p.status==="上架"?"selected":""}>上架</option><option ${p.status==="下架"?"selected":""}>下架</option></select></td>
+      <td style="white-space:nowrap"><button class="mini-btn" onclick="saveProductRow(${p.id})">儲存</button> <button class="mini-btn" onclick="deleteProduct(${p.id})">刪除</button></td>
+    </tr>`).join("")}
+    </tbody></table></div>`;
+    document.getElementById("addProductForm").onsubmit=e=>{
+      e.preventDefault();
+      const id=Math.max(0,...PRODUCTS.map(p=>p.id))+1;
+      PRODUCTS.unshift({id,name:document.getElementById("npName").value,cat:document.getElementById("npCat").value,
+        fit:document.getElementById("npFit").value,price:+document.getElementById("npPrice").value,
+        old:+document.getElementById("npOld").value,stock:+document.getElementById("npStock").value,status:"上架",
+        rate:5.0,reviews:0,sold:0,badge:"新品",
+        img:document.getElementById("npImg").value||DEFAULT_PRODUCTS[0].img,
+        desc:document.getElementById("npDesc").value||"新上架的改裝布品，專車版型、現貨供應。"});
+      saveProducts();adminTab("products");toast("商品已新增並上架到前台");
+    };
+  }
+  if(tab==="orders"){
+    main.innerHTML=`<h2>訂單管理</h2><p class="admin-sub">前台結帳走到付款步驟停止時，模擬訂單會以「待付款」出現在這裡；可直接更改訂單狀態</p>
+    <div class="panel"><h3>全部訂單（${ORDERS.length}）</h3>${ordersTable(ORDERS,true)}</div>`;
+  }
+  if(tab==="settings"){
+    main.innerHTML=`<h2>商店設定</h2><p class="admin-sub">示範設定，儲存於瀏覽器 localStorage</p>
+    <div class="panel"><div class="form-grid">
+      <label class="field">商店名稱<input value="TOYOTA FABRIC LAB 改裝布品專門店"></label>
+      <label class="field">客服專線<input value="0800-888-168"></label>
+      <label class="field">免運門檻 NT$<input type="number" value="3000"></label>
+      <label class="field">一般運費 NT$<input type="number" value="120"></label>
+      <label class="field full">公告訊息<input value="開幕慶｜全館滿 NT$3,000 免運，折扣碼 TOYOTA88 再享 88 折"></label>
+    </div><button class="btn btn-red" style="margin-top:20px" onclick="toast('設定已儲存（示範）')">儲存設定</button></div>
+    <div class="panel"><h3>示範資料</h3><p style="color:#6b7280;margin-bottom:16px">把商品與訂單還原成網站最初的示範資料（會清除你在後台做的修改）。</p>
+    <button class="mini-btn" style="padding:12px 20px" onclick="resetDemo()">還原示範資料</button></div>`;
+  }
+}
+function ordersTable(list,editable=false){
+  if(!list.length)return `<p style="color:#6b7280">目前沒有訂單</p>`;
+  const pill=s=>s==="已完成"?"":s==="待付款"?"red":s==="處理中"?"warn":"gray";
+  return `<table><thead><tr><th>訂單編號</th><th>時間</th><th>顧客</th><th>商品</th><th>金額</th><th>付款</th><th>狀態</th></tr></thead><tbody>
+  ${list.map(o=>`<tr><td><b>${o.id}</b></td><td>${o.date}</td><td>${o.customer}</td><td>${o.items}</td><td><b>${fmt(o.total)}</b></td><td>${o.pay}</td>
+  <td>${editable?`<select style="width:104px" onchange="setOrderStatus('${o.id}',this.value)">${["待付款","處理中","已出貨","已完成","已取消"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>`:`<span class="pill ${pill(o.status)}">${o.status}</span>`}</td></tr>`).join("")}
+  </tbody></table>`;
+}
+function setOrderStatus(id,status){const o=ORDERS.find(x=>x.id===id);o.status=status;saveOrders();toast(`訂單 ${id} 已更新為「${status}」`)}
+function saveProductRow(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  p.price=Math.max(1,+document.getElementById("price-"+id).value||p.price);
+  p.stock=Math.max(0,+document.getElementById("stock-"+id).value||0);
+  p.status=document.getElementById("status-"+id).value;
+  saveProducts();adminTab("products");toast(`「${p.name}」已儲存，前台已同步`);
+}
+function deleteProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!confirm(`確定要刪除「${p.name}」嗎？`))return;
+  PRODUCTS=PRODUCTS.filter(x=>x.id!==id);saveProducts();adminTab("products");toast("商品已刪除");
+}
+function resetDemo(){
+  if(!confirm("確定還原示範資料嗎？後台修改將被清除。"))return;
+  localStorage.removeItem("tfl_products_v2");localStorage.removeItem("tfl_orders_v2");
+  PRODUCTS=structuredClone(DEFAULT_PRODUCTS);ORDERS=structuredClone(DEFAULT_ORDERS);
+  adminTab("dashboard");toast("已還原示範資料");
+}
 render();updateCart();
 </script>
 </body>
