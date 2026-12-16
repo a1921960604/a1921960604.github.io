@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOYOTA FABRIC LAB｜豐田改裝布品專門店</title>
+<meta name="description" content="Toyota 專用座椅套、門板布、頂篷布、方向盤套與車室布品改裝。學校作業示範網站，不實際銷售。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e60012;--dark:#111318;--dark2:#1b1f27;--muted:#6b7280;--line:#e7e9ee;--bg:#f6f7f9;--gold:#f5a623}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#171a21;background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.topbar{background:#0b0d11;color:#cfd4de;text-align:center;font-size:13px;padding:8px 16px;letter-spacing:.04em}
+.topbar b{color:#fff}.topbar span{color:#ff5964}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;gap:34px;padding:16px 24px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.06em}
+.logo-mark{width:42px;height:42px;border:3px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:20px}
+.logo small{display:block;font-size:11px;color:var(--muted);letter-spacing:.28em;font-weight:700}
+.menu{display:flex;gap:26px;font-weight:700;font-size:15px}
+.menu a:hover{color:var(--red)}
+.nav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.search{border:1px solid var(--line);border-radius:999px;padding:9px 16px;width:210px;background:var(--bg)}
+.icon-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800}
+.icon-btn:hover{border-color:var(--red);color:var(--red)}
+.count{position:absolute;top:-7px;right:-5px;background:var(--red);color:#fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px}
+.hero{background:radial-gradient(circle at 85% 20%,#3a0d12,transparent 38%),linear-gradient(120deg,#0d0f14 55%,#232936);color:#fff;overflow:hidden}
+.hero-inner{max-width:1240px;margin:auto;padding:72px 24px 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{color:#ff5964;font-weight:900;letter-spacing:.32em;font-size:13px;margin-bottom:16px}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.12;letter-spacing:-.02em}
+h1 em{color:var(--red);font-style:normal}
+.hero p{color:#c8cedb;font-size:18px;margin:22px 0 30px;max-width:560px}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:999px;padding:14px 28px;font-weight:900;transition:.2s}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 12px 28px rgba(230,0,18,.35)}
+.btn-red:hover{transform:translateY(-2px);background:#c90010}
+.btn-ghost{background:transparent;color:#fff;border:1px solid #4b5568;margin-left:10px}
+.hero-stats{display:flex;gap:38px;margin-top:42px}
+.hero-stats b{font-size:26px;display:block}.hero-stats span{color:#9aa3b5;font-size:13px}
+.hero-img{position:relative}
+.hero-img img{width:100%;height:480px;object-fit:cover;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.price-tag{position:absolute;left:-18px;bottom:28px;background:#fff;color:#111;border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.price-tag small{color:var(--muted);font-weight:700}.price-tag b{font-size:26px;color:var(--red)}
+.trust{border-bottom:1px solid var(--line);background:#fff}
+.trust-inner{max-width:1240px;margin:auto;padding:22px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center;font-weight:800}
+.trust span{display:block;color:var(--muted);font-weight:500;font-size:13px}
+section{max-width:1240px;margin:auto;padding:76px 24px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.sec-head h2{font-size:36px;line-height:1.25}.sec-head p{color:var(--muted);margin-top:8px}
+.kicker{color:var(--red);font-weight:900;letter-spacing:.25em;font-size:12px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;border-radius:22px;overflow:hidden;height:230px;cursor:pointer}
+.cat img{width:100%;height:100%;object-fit:cover;transition:.4s}.cat:hover img{transform:scale(1.06)}
+.cat div{position:absolute;inset:auto 0 0;padding:44px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff}
+.cat b{font-size:20px}.cat span{display:block;font-size:13px;color:#d7dce6}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:800}
+.chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.filters select{margin-left:auto;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 45px rgba(17,19,24,.13)}
+.card-img{position:relative;height:205px;overflow:hidden;cursor:pointer}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px}
+.badge.black{background:var(--dark)}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.fit{font-size:12px;color:var(--red);font-weight:900;letter-spacing:.06em}
+.card h3{font-size:18px;line-height:1.4;cursor:pointer}.card h3:hover{color:var(--red)}
+.desc{color:var(--muted);font-size:14px;flex:1}
+.stars{color:var(--gold);font-size:14px}.stars span{color:var(--muted)}
+.price-row{display:flex;align-items:baseline;gap:9px;margin-top:6px}
+.price{font-size:24px;font-weight:900;color:var(--red)}
+.old{color:#9aa3b5;text-decoration:line-through;font-size:14px}
+.off{background:#ffe9eb;color:var(--red);font-size:12px;font-weight:900;padding:2px 7px;border-radius:6px}
+.card-actions{display:flex;gap:9px;margin-top:12px}
+.add{flex:1;background:var(--dark);color:#fff;border:0;border-radius:12px;padding:12px;cursor:pointer;font-weight:900}
+.add:hover{background:var(--red)}
+.fav{width:46px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font-size:18px}
+.fav.on{color:var(--red);border-color:var(--red)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+.banner{background:linear-gradient(110deg,#171b24,#2a0e13);color:#fff;border-radius:30px;padding:52px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.banner h2{font-size:34px}.banner p{color:#c8cedb;margin:14px 0 24px}
+.coupon{background:#fff;color:#111;border-radius:20px;padding:26px;text-align:center;border:2px dashed var(--red)}
+.coupon b{font-size:34px;color:var(--red);letter-spacing:.12em}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{border:1px solid var(--line);border-radius:22px;padding:30px}
+.service .num{font-size:40px;font-weight:900;color:#f0d7da}
+.service h3{margin:10px 0 8px}.service p{color:var(--muted)}
+.service .fee{margin-top:16px;font-weight:900;color:var(--red)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:var(--bg);border-radius:22px;padding:28px}
+.review p{margin:12px 0;color:#3c4352}
+.review footer{font-weight:900}.review footer span{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 4px}
+.faq summary{cursor:pointer;font-weight:900;font-size:17px}
+.faq p{color:var(--muted);padding-top:10px}
+.newsletter{background:var(--dark);color:#fff;text-align:center}
+.newsletter section{padding:64px 24px}
+.newsletter p{color:#aeb6c6;margin:12px auto 26px;max-width:520px}
+.newsletter form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.newsletter input{width:min(380px,90vw);border-radius:999px;border:1px solid #3a4152;background:#1d222d;color:#fff;padding:14px 20px}
+footer.site{background:#0b0d11;color:#aeb6c6}
+.footer-inner{max-width:1240px;margin:auto;padding:56px 24px 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer.site h4{color:#fff;margin-bottom:14px}footer.site li{list-style:none;margin:8px 0}
+.copy{border-top:1px solid #232936;text-align:center;padding:20px;font-size:13px}
+.drawer{position:fixed;inset:0;z-index:90;pointer-events:none}
+.drawer .shade{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:.25s}
+.drawer aside{position:absolute;right:0;top:0;height:100%;width:min(430px,92vw);background:#fff;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}
+.drawer.open{pointer-events:auto}.drawer.open .shade{opacity:1}.drawer.open aside{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+.drawer-head button,.modal-close{border:0;background:var(--bg);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.cart-items{flex:1;overflow:auto;padding:18px 22px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:76px;height:76px;object-fit:cover;border-radius:14px}
+.cart-item h4{font-size:15px;line-height:1.4}.cart-item small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-top:8px}
+.qty button{border:0;background:none;cursor:pointer;font-weight:900}
+.remove{border:0;background:none;color:var(--muted);cursor:pointer;margin-left:8px}
+.cart-foot{padding:22px;border-top:1px solid var(--line)}
+.cart-foot .row{display:flex;justify-content:space-between;margin:7px 0}
+.cart-foot .total{font-size:20px;font-weight:900}.cart-foot .total b{color:var(--red)}
+.free{height:8px;background:#f0d7da;border-radius:99px;overflow:hidden;margin:10px 0}
+.free i{display:block;height:100%;background:var(--red);width:0;transition:.3s}
+.checkout{width:100%;margin-top:14px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:26px;max-width:860px;width:100%;max-height:92vh;overflow:auto;position:relative}
+.modal-close{position:absolute;right:16px;top:16px;z-index:2}
+.detail{display:grid;grid-template-columns:1fr 1fr}
+.detail img{width:100%;height:100%;min-height:460px;object-fit:cover}
+.detail-body{padding:36px}
+.swatches{display:flex;gap:10px;margin:14px 0}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swatch.active{box-shadow:0 0 0 3px var(--red)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--dark);color:#fff;padding:14px 24px;border-radius:999px;z-index:120;transition:.3s;font-weight:800;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:980px){.menu{display:none}.hero-inner,.detail,.banner{grid-template-columns:1fr}.grid,.cats{grid-template-columns:repeat(2,1fr)}.services,.reviews,.trust-inner{grid-template-columns:repeat(2,1fr)}.footer-inner{grid-template-columns:1fr 1fr}.search{display:none}}
+@media(max-width:560px){.grid,.cats,.services,.reviews,.trust-inner{grid-template-columns:1fr}.hero-img img{height:320px}.banner{padding:32px 24px}.hero-stats{gap:22px}.nav{gap:14px;padding:14px 16px}}
+</style>
+</head>
+<body>
+<div class="topbar"><b>開幕慶｜全館滿 NT$3,000 免運</b>　輸入折扣碼 <span>TOYOTA88</span> 再享 88 折　・　學校作業示範網站，不實際銷售</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#"><span class="logo-mark">T</span><span>TOYOTA FABRIC LAB<small>改裝布品專門店</small></span></a>
+    <div class="menu">
+      <a href="#products">熱銷商品</a><a href="#categories">依部位選購</a><a href="#service">安裝服務</a><a href="#reviews">車主評價</a><a href="#faq">常見問題</a>
+    </div>
+    <div class="nav-actions">
+      <input class="search" id="search" type="search" placeholder="搜尋：座椅套、RAV4…">
+      <button class="icon-btn" id="openCart">購物車<span class="count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">TOYOTA INTERIOR UPGRADE</div>
+      <h1>你的 Toyota，<br>值得一套<em>專屬布品</em>。</h1>
+      <p>依 Corolla Altis、RAV4、Yaris Cross、Camry 等車型原廠版型打版，座椅套、門板布、頂篷布到方向盤套，防潑水、耐磨、好清潔，一次升級整個車室質感。</p>
+      <a class="btn btn-red" href="#products">立即選購 →</a>
+      <a class="btn btn-ghost" href="#service">預約免費丈量</a>
+      <div class="hero-stats">
+        <div><b>12,800+</b><span>累計安裝車輛</span></div>
+        <div><b>4.9 / 5</b><span>車主平均評價</span></div>
+        <div><b>3 年</b><span>車縫線保固</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://global.toyota/pages/prius20th/gallery/images/3rd/05_3rd_pri0905_04_s.jpg" alt="Toyota 車室座椅">
+      <div class="price-tag"><small>本月熱銷｜全車座椅套組</small><br><b>NT$6,880</b> <s style="color:#9aa3b5">NT$8,980</s></div>
+    </div>
+  </div>
+</div>
+
+<div class="trust"><div class="trust-inner">
+  <div>專車專用版型<span>不合身免費退換</span></div>
+  <div>台灣現貨 24H 出貨<span>滿 NT$3,000 免運</span></div>
+  <div>不影響側邊氣囊<span>通過撕裂測試設計</span></div>
+  <div>全台 18 間合作安裝點<span>最快 60 分鐘完工</span></div>
+</div></div>
+
+<section id="categories">
+  <div class="sec-head"><div><div class="kicker">SHOP BY PART</div><h2>依部位選購</h2><p>從最有感的座椅開始，或一次把車室布品全部換新。</p></div></div>
+  <div class="cats">
+    <div class="cat" data-cat="座椅套"><img src="https://i.pinimg.com/originals/02/3c/12/023c12a10d1921867028cd9bb03f7691.jpg" alt="座椅套"><div><b>座椅套</b><span>全車組 / 前座組・32 款</span></div></div>
+    <div class="cat" data-cat="方向盤套"><img src="https://www.carcility.com/blog/wp-content/uploads/2021/08/steering-wheel-locks-up-while-driving.jpg" alt="方向盤套"><div><b>方向盤套</b><span>手縫麂皮 / 碳纖紋・18 款</span></div></div>
+    <div class="cat" data-cat="內裝布料"><img src="https://www.car250.com/wp-content/uploads/2024/05/FREED-NEW-415-%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2.jpg" alt="內裝布料"><div><b>門板・頂篷布</b><span>麂皮絨 / 菱格紋・24 款</span></div></div>
+    <div class="cat" data-cat="配件布品"><img src="https://content.rydeshopper.com/evox/54048/54048_st1280_163.png?format=jpg" alt="配件布品"><div><b>配件布品</b><span>安全帶護套 / 抱枕 / 遮陽簾</span></div></div>
+  </div>
+</section>
+
+<section id="products" style="padding-top:10px">
+  <div class="sec-head"><div><div class="kicker">BEST SELLERS</div><h2>熱銷商品</h2><p>價格含稅，支援信用卡分期、LINE Pay 與貨到付款（示範）。</p></div></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-cat="全部">全部</button>
+    <button class="chip" data-cat="座椅套">座椅套</button>
+    <button class="chip" data-cat="方向盤套">方向盤套</button>
+    <button class="chip" data-cat="內裝布料">內裝布料</button>
+    <button class="chip" data-cat="配件布品">配件布品</button>
+    <select id="sort">
+      <option value="hot">排序：熱銷優先</option>
+      <option value="low">價格：低到高</option>
+      <option value="high">價格：高到低</option>
+      <option value="rate">評價最高</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="banner">
+    <div><div class="kicker">LIMITED OFFER</div><h2>全車布品升級套組<br>座椅套＋方向盤套＋安全帶護套</h2><p>套組價 NT$8,480（原價 NT$11,260），再送免費到府安裝與布料清潔組。活動至本月底，示範網站不實際出貨。</p><button class="btn btn-red" onclick="addBundle()">加入套組到購物車</button></div>
+    <div class="coupon"><small>結帳輸入折扣碼</small><br><b>TOYOTA88</b><br><span>全館再享 88 折</span></div>
+  </div>
+</section>
+
+<section id="service" style="padding-top:10px">
+  <div class="sec-head"><div><div class="kicker">INSTALLATION</div><h2>安裝服務</h2><p>布品好不好看，三分靠料、七分靠裝。交給專門店一次到位。</p></div></div>
+  <div class="services">
+    <div class="service"><div class="num">01</div><h3>免費線上丈量諮詢</h3><p>拍下座椅與年份車型，專員確認版型、氣囊位置與布料顏色，避免買錯規格。</p><div class="fee">NT$0</div></div>
+    <div class="service"><div class="num">02</div><h3>門市專業安裝</h3><p>全台 18 間合作門市，座椅套約 60–90 分鐘完工，含舊布清潔與固定扣調整。</p><div class="fee">NT$800 起</div></div>
+    <div class="service"><div class="num">03</div><h3>到府安裝服務</h3><p>雙北、桃園、台中、高雄市區可預約到府，套組訂單免費，一般訂單加價服務。</p><div class="fee">NT$1,200 起</div></div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:10px">
+  <div class="sec-head"><div><div class="kicker">REVIEWS</div><h2>車主評價</h2><p>來自 Altis、RAV4 與 Yaris Cross 車主的真實使用心得（示範內容）。</p></div></div>
+  <div class="reviews">
+    <div class="review"><div class="stars">★★★★★</div><p>「Altis 原本的布椅很容易卡灰塵，換了菱格紋座椅套後質感完全不一樣，小孩打翻飲料擦一下就乾淨。」</p><footer>陳先生<span>2022 Corolla Altis・台北</span></footer></div>
+    <div class="review"><div class="stars">★★★★★</div><p>「RAV4 後座常載毛小孩，防抓耐磨布真的有差，版型貼合到看不出是套上去的，安裝師傅也很細心。」</p><footer>林小姐<span>2023 RAV4 Hybrid・台中</span></footer></div>
+    <div class="review"><div class="stars">★★★★☆</div><p>「手縫方向盤套握感提升很多，紅色縫線跟 GR 氛圍很搭。自己縫大概一小時，附的教學影片很清楚。」</p><footer>阿哲<span>2021 GR Yaris・高雄</span></footer></div>
+  </div>
+</section>
+
+<section id="faq" class="faq" style="padding-top:10px">
+  <div class="sec-head"><div><div class="kicker">FAQ</div><h2>常見問題</h2></div></div>
+  <details><summary>座椅套會影響側邊氣囊作動嗎？</summary><p>專車版型在氣囊位置採用弱化車縫設計，氣囊爆開時可順利撕裂展開；下單時請正確填寫年份與車型。</p></details>
+  <details><summary>買錯車型可以退換嗎？</summary><p>未安裝、未下水清洗的商品，收到後 14 天內可免費換版型一次（示範條款）。</p></details>
+  <details><summary>布料要怎麼清潔保養？</summary><p>日常以吸塵器與微濕布擦拭即可；防潑水塗層建議每半年補噴一次，勿使用漂白劑。</p></details>
+  <details><summary>這個網站真的可以下單嗎？</summary><p>不行。本站為學校作業示範網站，所有商品、價格與訂單流程皆為模擬，不實際銷售、不收取任何款項。</p></details>
+</section>
+
+<div class="newsletter"><section>
+  <h2>加入車主俱樂部</h2><p>每月收到布料新色、車型專屬優惠與保養小知識，訂閱再送 NT$200 購物金（示範）。</p>
+  <form id="newsForm"><input type="email" required placeholder="輸入你的 Email"><button class="btn btn-red" type="submit">免費訂閱</button></form>
+</section></div>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div><h4>TOYOTA FABRIC LAB</h4><p>專為 Toyota 車主打造的改裝布品專門店，讓每一次上車都像坐進新車。</p><p style="margin-top:14px">客服專線 0800-888-168<br>週一至週六 09:00–18:00</p></div>
+    <div><h4>購物指南</h4><ul><li>車型對照表</li><li>布料樣品索取</li><li>付款與分期</li><li>配送說明</li></ul></div>
+    <div><h4>售後服務</h4><ul><li>14 天退換貨</li><li>3 年車縫保固</li><li>安裝預約</li><li>保養教學</li></ul></div>
+    <div><h4>關於我們</h4><ul><li>品牌故事</li><li>合作門市</li><li>批發經銷</li><li>聯絡我們</li></ul></div>
+  </div>
+  <div class="copy">© 2026 TOYOTA FABRIC LAB — 本站為學校作業示範網站，非 Toyota 官方網站，不實際銷售商品。Toyota 及各車型名稱為其商標權人所有。</div>
+</footer>
+
+<div class="drawer" id="drawer">
+  <div class="shade" onclick="toggleCart(false)"></div>
+  <aside>
+    <div class="drawer-head"><h3>購物車 <span id="drawerCount"></span></h3><button onclick="toggleCart(false)">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div id="freeMsg" style="font-size:14px;font-weight:700"></div>
+      <div class="free"><i id="freeBar"></i></div>
+      <div class="row"><span>商品小計</span><span id="subtotal">NT$0</span></div>
+      <div class="row"><span>運費</span><span id="shipping">NT$0</span></div>
+      <div class="row total"><span>總計</span><b id="total">NT$0</b></div>
+      <button class="btn btn-red checkout" onclick="checkout()">前往結帳（示範）</button>
+    </div>
+  </aside>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div id="modalBody"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:"菱格紋全車座椅套組",cat:"座椅套",fit:"Corolla Altis 2019–2026",price:6880,old:8980,rate:4.9,reviews:2314,sold:5200,badge:"熱銷 No.1",img:"https://i.pinimg.com/originals/02/3c/12/023c12a10d1921867028cd9bb03f7691.jpg",desc:"防潑水耐磨布＋高回彈泡棉，專車版型貼合不滑動，含前後座與頭枕套。"},
+{id:2,name:"RAV4 戶外耐磨座椅套組",cat:"座椅套",fit:"RAV4 2019–2026 / Hybrid",price:7480,old:9680,rate:4.9,reviews:1876,sold:4100,badge:"毛孩友善",img:"https://content.rydeshopper.com/evox/54048/54048_st1280_163.png?format=jpg",desc:"防抓防毛材質，後座 6/4 分離專用開孔，露營載物也不怕刮傷原廠座椅。"},
+{id:3,name:"麂皮絨手縫方向盤套",cat:"方向盤套",fit:"全車系通用 37–38cm",price:1280,old:1680,rate:4.8,reviews:3421,sold:9800,badge:"GR 紅縫線",img:"https://www.carcility.com/blog/wp-content/uploads/2021/08/steering-wheel-locks-up-while-driving.jpg",desc:"進口麂皮絨不打滑，附針線與教學影片，紅／黑／灰三色縫線可選。"},
+{id:4,name:"米白雙色質感座椅套",cat:"座椅套",fit:"Camry 2018–2026",price:8280,old:10800,rate:4.8,reviews:964,sold:1900,badge:"新品",img:"https://global.toyota/pages/news/images/2015/10/13/1330/20151013_01_18_s.jpg",desc:"米白配深灰雙色拼接，抗污塗層好清潔，打造日系輕奢車室氛圍。"},
+{id:5,name:"門板包覆專用麂皮布（1米）",cat:"內裝布料",fit:"DIY 裁切・全車系適用",price:680,old:880,rate:4.7,reviews:1288,sold:6600,badge:"",img:"https://www.car250.com/wp-content/uploads/2024/05/FREED-NEW-415-%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2.jpg",desc:"自黏背膠麂皮絨布，門板、A柱、中控飾板皆可包覆，寬幅 150cm。"},
+{id:6,name:"Yaris Cross 菱格紋座椅套",cat:"座椅套",fit:"Yaris Cross 2023–2026",price:5980,old:7580,rate:4.9,reviews:743,sold:2300,badge:"新車必備",img:"https://i.pinimg.com/originals/b4/39/c6/b439c61ac918738111757228fd53003a.jpg",desc:"小休旅專屬版型，透氣網布拼接，夏天久坐不悶熱，含 ISOFIX 開孔。"},
+{id:7,name:"安全帶護套＋頸枕兩件組",cat:"配件布品",fit:"全車系通用",price:890,old:1280,rate:4.8,reviews:2054,sold:8700,badge:"買一送一",img:"https://i.pinimg.com/originals/63/57/07/63570775696cf579226058b675936781.jpg",desc:"記憶棉頸枕搭配麂皮安全帶護套，長途駕駛肩頸零負擔，多色可選。"},
+{id:8,name:"頂篷翻新專用布（星空黑）",cat:"內裝布料",fit:"DIY 裁切・含專用膠",price:1980,old:2680,rate:4.7,reviews:512,sold:1400,badge:"老車救星",img:"https://images.cardog.io/research/toyota/corolla/2014/2014-toyota-corolla-sedan-l-interior.jpg",desc:"解決老車頂篷塌陷，附耐高溫專用膠與刮板，星空黑／米灰兩色。"},
+{id:9,name:"後車廂防污布墊",cat:"配件布品",fit:"RAV4 / Corolla Cross",price:1680,old:2280,rate:4.8,reviews:1107,sold:3600,badge:"",img:"https://i.pinimg.com/originals/94/b1/4b/94b14b0f2b398a9b7b5e21efcd85c7e5.jpg",desc:"全包覆防潑水布墊，魔鬼氈固定不位移，載單車、寵物、露營裝備都安心。"},
+{id:10,name:"碳纖紋方向盤套（免縫款）",cat:"方向盤套",fit:"全車系通用 37–38cm",price:980,old:1380,rate:4.6,reviews:1690,sold:5400,badge:"30秒安裝",img:"https://eu-images.contentstack.com/v3/assets/blt7121b6ec5c11097b/bltf12722e591b32bd2/6616b07e2875917601f63416/2014_Toyota_Corolla_LE_ECO_040.jpg",desc:"碳纖維紋路＋止滑內裡，免縫套上即用，運動化座艙一秒完成。"},
+{id:11,name:"Corolla Cross 全車座椅套組",cat:"座椅套",fit:"Corolla Cross 2020–2026",price:7180,old:9280,rate:4.9,reviews:1543,sold:3800,badge:"熱銷",img:"https://i.pinimg.com/originals/4b/ab/aa/4babaae4e71fdb1b1783e44366a97eea.jpg",desc:"熱銷休旅專用版型，椅背置物袋加大設計，家庭用車收納更方便。"},
+{id:12,name:"遮陽簾布組（前擋＋側窗）",cat:"配件布品",fit:"Altis / RAV4 / Yaris Cross",price:1180,old:1580,rate:4.7,reviews:886,sold:2900,badge:"夏日必備",img:"https://hypmobility.b-cdn.net/images/product/Corolla/JQZQ329e.jpg",desc:"鋁箔隔熱布＋磁吸固定，車內降溫最高 12°C，收納體積小不佔空間。"}
+];
+let cart=[],favs=new Set(),activeCat="全部";
+const fmt=n=>"NT$"+n.toLocaleString("zh-TW");
+const grid=document.getElementById("grid");
+
+function render(){
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const sort=document.getElementById("sort").value;
+  let list=PRODUCTS.filter(p=>(activeCat==="全部"||p.cat===activeCat)&&(!q||(p.name+p.fit+p.cat).toLowerCase().includes(q)));
+  if(sort==="low")list.sort((a,b)=>a.price-b.price);
+  if(sort==="high")list.sort((a,b)=>b.price-a.price);
+  if(sort==="rate")list.sort((a,b)=>b.rate-a.rate);
+  if(sort==="hot")list.sort((a,b)=>b.sold-a.sold);
+  grid.innerHTML=list.length?list.map(p=>`
+  <article class="card">
+    <div class="card-img" onclick="openDetail(${p.id})"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:""}</div>
+    <div class="card-body">
+      <div class="fit">${p.fit}</div>
+      <h3 onclick="openDetail(${p.id})">${p.name}</h3>
+      <div class="stars">★★★★★ <span>${p.rate}（${p.reviews.toLocaleString()} 則評價）・已售 ${p.sold.toLocaleString()}</span></div>
+      <p class="desc">${p.desc}</p>
+      <div class="price-row"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span><span class="off">${Math.round(p.price/p.old*100)}折</span></div>
+      <div class="card-actions">
+        <button class="add" onclick="addToCart(${p.id})">加入購物車</button>
+        <button class="fav ${favs.has(p.id)?"on":""}" onclick="toggleFav(${p.id},this)" title="收藏">${favs.has(p.id)?"♥":"♡"}</button>
+      </div>
+    </div>
+  </article>`).join(""):`<div class="empty">找不到符合的商品，換個關鍵字試試看。</div>`;
+}
+function setCat(cat){
+  activeCat=cat;
+  document.querySelectorAll("#filters .chip").forEach(c=>c.classList.toggle("active",c.dataset.cat===cat));
+  render();
+}
+document.querySelectorAll("#filters .chip").forEach(c=>c.onclick=()=>setCat(c.dataset.cat));
+document.querySelectorAll(".cat").forEach(c=>c.onclick=()=>{setCat(c.dataset.cat);document.getElementById("products").scrollIntoView({behavior:"smooth"})});
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+
+function toggleFav(id,btn){
+  favs.has(id)?favs.delete(id):favs.add(id);
+  btn.classList.toggle("on");btn.textContent=favs.has(id)?"♥":"♡";
+  toast(favs.has(id)?"已加入收藏":"已取消收藏");
+}
+function addToCart(id,qty=1,color="經典黑"){
+  const p=PRODUCTS.find(x=>x.id===id);
+  const key=id+"-"+color;
+  const found=cart.find(x=>x.key===key);
+  found?found.qty+=qty:cart.push({key,id,qty,color});
+  updateCart();toast(`已加入購物車：${p.name}`);
+}
+function addBundle(){[1,3,7].forEach(id=>addToCart(id));toggleCart(true)}
+function updateCart(){
+  const count=cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("drawerCount").textContent=count?`（${count} 件）`:"";
+  const box=document.getElementById("cartItems");
+  if(!cart.length){box.innerHTML=`<p style="text-align:center;color:#6b7280;padding:50px 0">購物車是空的<br>去挑一套喜歡的布品吧！</p>`}
+  else box.innerHTML=cart.map(x=>{const p=PRODUCTS.find(y=>y.id===x.id);return `
+    <div class="cart-item"><img src="${p.img}" alt="${p.name}">
+      <div style="flex:1"><h4>${p.name}</h4><small>${p.fit}・${x.color}</small><br>
+      <span class="qty"><button onclick="changeQty('${x.key}',-1)">−</button>${x.qty}<button onclick="changeQty('${x.key}',1)">＋</button></span>
+      <button class="remove" onclick="removeItem('${x.key}')">移除</button></div>
+      <b>${fmt(p.price*x.qty)}</b>
+    </div>`}).join("");
+  const sub=cart.reduce((s,x)=>s+PRODUCTS.find(p=>p.id===x.id).price*x.qty,0);
+  const ship=sub===0||sub>=3000?0:120;
+  document.getElementById("subtotal").textContent=fmt(sub);
+  document.getElementById("shipping").textContent=ship?fmt(ship):"免運";
+  document.getElementById("total").textContent=fmt(sub+ship);
+  document.getElementById("freeBar").style.width=Math.min(100,sub/3000*100)+"%";
+  document.getElementById("freeMsg").textContent=sub>=3000?"已達免運門檻":sub?`再買 ${fmt(3000-sub)} 即可免運`:"滿 NT$3,000 免運";
+}
+function changeQty(key,d){const x=cart.find(y=>y.key===key);x.qty+=d;if(x.qty<1)cart=cart.filter(y=>y.key!==key);updateCart()}
+function removeItem(key){cart=cart.filter(y=>y.key!==key);updateCart()}
+function toggleCart(open){document.getElementById("drawer").classList.toggle("open",open)}
+document.getElementById("openCart").onclick=()=>toggleCart(true);
+
+let detailColor="經典黑",detailQty=1;
+function openDetail(id){
+  const p=PRODUCTS.find(x=>x.id===id);detailColor="經典黑";detailQty=1;
+  document.getElementById("modalBody").innerHTML=`
+  <div class="detail"><img src="${p.img}" alt="${p.name}">
+    <div class="detail-body">
+      <div class="fit">${p.fit}</div>
+      <h2 style="font-size:28px;margin:8px 0">${p.name}</h2>
+      <div class="stars">★★★★★ <span>${p.rate}（${p.reviews.toLocaleString()} 則評價）・已售 ${p.sold.toLocaleString()} 組</span></div>
+      <p style="color:#6b7280;margin:16px 0">${p.desc} 採用汽車級耐磨布料，通過耐光、耐磨與阻燃測試，日常清潔只需濕布擦拭。</p>
+      <div class="price-row"><span class="price" style="font-size:32px">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span><span class="off">${Math.round(p.price/p.old*100)}折</span></div>
+      <p style="font-size:13px;color:#6b7280">含稅・可分 3 / 6 期 0 利率・滿 NT$3,000 免運</p>
+      <h4 style="margin-top:20px">選擇顏色：<span id="colorName">${detailColor}</span></h4>
+      <div class="swatches">
+        ${[["經典黑","#1c1e24"],["深灰","#5b6472"],["米白","#e8e0d0"],["酒紅","#7a1622"],["午夜藍","#22355c"]].map(([n,c],i)=>`<button class="swatch ${i===0?"active":""}" style="background:${c}" title="${n}" onclick="pickColor(this,'${n}')"></button>`).join("")}
+      </div>
+      <h4>數量</h4>
+      <span class="qty" style="margin:10px 0 22px"><button onclick="detailQty=Math.max(1,detailQty-1);document.getElementById('dq').textContent=detailQty">−</button><span id="dq">1</span><button onclick="detailQty++;document.getElementById('dq').textContent=detailQty">＋</button></span>
+      <button class="btn btn-red" style="width:100%" onclick="addToCart(${p.id},detailQty,detailColor);closeModal();toggleCart(true)">加入購物車</button>
+      <p style="font-size:13px;color:#6b7280;margin-top:14px">現貨供應・24 小時內出貨・14 天退換貨・3 年車縫保固</p>
+    </div>
+  </div>`;
+  document.getElementById("modal").classList.add("open");
+}
+function pickColor(btn,name){detailColor=name;document.getElementById("colorName").textContent=name;document.querySelectorAll(".swatch").forEach(s=>s.classList.remove("active"));btn.classList.add("active")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function checkout(){
+  if(!cart.length){toast("購物車是空的，先挑商品吧");return}
+  const total=document.getElementById("total").textContent;
+  document.getElementById("modalBody").innerHTML=`
+  <div style="padding:52px 40px;text-align:center">
+    <div style="font-size:56px">🎓</div>
+    <h2 style="margin:14px 0">這是學校作業示範網站</h2>
+    <p style="color:#6b7280">你的模擬訂單總額為 <b style="color:#e60012">${total}</b>。<br>本站不實際銷售、不會收取任何款項，也不會真的出貨。<br>謝謝你完整體驗了購物流程！</p>
+    <button class="btn btn-red" style="margin-top:26px" onclick="closeModal();toggleCart(false)">回到商店繼續逛</button>
+  </div>`;
+  document.getElementById("modal").classList.add("open");
+}
+document.getElementById("newsForm").addEventListener("submit",e=>{e.preventDefault();toast("訂閱成功！（示範，不會真的寄信）");e.target.reset()});
+let toastTimer;
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+render();updateCart();
+</script>
+</body>
+</html>
